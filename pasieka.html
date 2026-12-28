@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasieka Za Kratami – Złoto Podlasia • Dolina Bugu</title>
+   <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 16px;
+            background-color: #1c1917;
+            color: #292524;
+            line-height: 1.6;
+        }
+        .page-frame {
+            max-width: 1140px;
+            margin: 0 auto;
+            background-color: #fffbeb;
+            border: 4px double #d97706;
+            outline: 2px solid #fbbf24;
+            outline-offset: -10px;
+            border-radius: 14px;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            position: relative;
+        }
+        .corner-ornament {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background-image: url('naroznik.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            mix-blend-mode: lighten;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .c-tl { top: 8px; left: 8px; }
+        .c-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .c-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .c-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+        header {
+            background: radial-gradient(circle at 30% 50%, rgba(217, 119, 6, 0.32), transparent 60%), linear-gradient(135deg, #1c1917 0%, #292524 60%, #451a03 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 2.5rem;
+            border-bottom: 4px double #fbbf24;
+            text-align: center;
+        }
+        .banner-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .logo-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.42) 0%, rgba(217, 119, 6, 0.16) 55%, transparent 72%);
+            box-shadow: 0 0 35px rgba(251, 191, 36, 0.25);
+        }
+        .main-logo {
+            width: 165px;
+            height: 165px;
+            border-radius: 50%;
+            border: 3px solid #fbbf24;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.75);
+            object-fit: cover;
+        }
+        .curved-title-box {
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+        .curved-title-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            overflow: visible;
+        }
+        .container { max-width: 1020px; margin: 2.2rem auto; padding: 0 1.5rem; }
+        .box {
+            background: #fff;
+            padding: 1.8rem;
+            border-radius: 10px;
+            border: 2px solid #f59e0b;
+            outline: 1px solid #fde68a;
+            outline-offset: -5px;
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.08);
+            margin-bottom: 2rem;
+        }
+        .about { border-left: 6px solid #d97706; }
+        h2 { font-family: 'Playfair Display', serif; color: #1c1917; margin-top: 0; }
+        h2.center { text-align: center; font-size: 2.1rem; margin: 2.2rem 0 0.4rem; }
+        .divider-img { display: block; width: 850px; max-width: 80%; margin: 0 auto 1.8rem; mix-blend-mode: multiply;}
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; margin-bottom: 2.5rem; }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.4rem;
+            text-align: center;
+            border: 2px solid #fcd34d;
+            outline: 1px solid #fef3c7;
+            outline-offset: -4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .photo-slot {
+            height: 230px;
+            background: #fef3c7;
+            border: 2px solid #d97706;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            padding: 6px;
+        }
+        .photo-slot img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+        .gallery-item { height: 210px; background: #fef3c7; border: 2px solid #d97706; border-radius: 10px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .price { font-size: 1.4rem; font-weight: bold; color: #b45309; margin: 0.8rem 0; }
+        button { background: linear-gradient(180deg, #f59e0b, #d97706); color: #fff; border: none; padding: 0.8rem; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: bold; width: 100%; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        button:hover { background: #b45309; }
+        .forms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2rem; }
+        .cart-item { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 0.5rem 0; }
+        .del-btn { width: auto; padding: 2px 8px; background: #dc2626; margin-left: 8px; box-shadow: none; }
+        .total { font-size: 1.25rem; font-weight: bold; text-align: right; margin: 1rem 0; background: #fffbeb; padding: 0.7rem; border-radius: 6px; border: 1px solid #f59e0b; }
+        form { display: grid; gap: 0.8rem; margin-top: 1rem; }
+        input, textarea, select { width: 100%; padding: 0.75rem; border: 1px solid #d6d3d1; border-radius: 6px; font-family: inherit; }
+        .rules { font-size: 0.92rem; color: #44403c; }
+        .rules ul { padding-left: 1.2rem; }
+        footer { text-align: center; padding: 2.5rem 1rem; background: #1c1917; color: #d6d3d1; margin-top: 3rem; border-top: 4px double #fbbf24; }
+        @media (max-width: 650px) { body { padding: 8px; } .corner-ornament { width: 60px; height: 60px; } }
+    </style>
+</head>
+<body>
+<div class="page-frame">
+    <div class="corner-ornament c-tl"></div>
+    <div class="corner-ornament c-tr"></div>
+    <div class="corner-ornament c-bl"></div>
+    <div class="corner-ornament c-br"></div>
+
+    <header>
+        <div class="banner-inner">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Logo Pasieka Za Kratami" class="main-logo">
+            </div>
+        <div class="curved-title-box" style="max-width: 640px;">
+    <svg class="curved-title-svg" viewBox="0 0 640 165" xmlns="http://w3.org">
+        <defs>
+            <path id="title-arc" d="M 30,120 Q 320,30 610,120" fill="transparent" />
+        </defs>
+        <text fill="#fbbf24" font-family="'Great Vibes', cursive" font-size="54" letter-spacing="1" style="filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.9));">
+            <textPath href="#title-arc" startOffset="50%" text-anchor="middle">
+                Pasieka Za Kratami
+            </textPath>
+        </text>
+        <line x1="90" y1="125" x2="550" y2="125" stroke="#d97706" stroke-width="2" />
+        <text x="320" y="150" fill="#fef3c7" font-family="'Playfair Display', serif" font-size="16" letter-spacing="2" text-anchor="middle">
+            ZŁOTO PODLASIA • DOLINA BUGU • RHD
+        </text>
+    </svg>
+</div>
+
+    </header>
+
+    <div class="container">
+        <div class="box about">
+            <h2>Podlaska tradycja prosto znad Buga</h2>
+            <p>W <strong>Pasiece Za Kratami</strong> nazwa nie jest przypadkowa – nawiązuje do kraty odgrodowej w ulu, dzięki której nasze pszczoły składują w nadstawkach wyłącznie najczystszy miód odmianowy, wolny od czerwiu. Nasze ule stoją wśród dzikich łąk i lipowych lasów Podlasia, a miód pozyskujemy bez podgrzewania, zachowując jego pełną moc i aromat.</p>
+        </div>
+
+        <h2 class="center">Nasze Miody i Produkty Pszczele</h2>
+        <img src="separator.png" alt="Ozdobny separator" class="divider-img">
+        
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="lipowy.png" alt="Miód Lipowy"></div>
+                    <h3>Miód Lipowy 1,2 kg</h3>
+                    <p>Aromatyczny, o lekko korzennym posmaku. Idealny na przeziębienia.</p>
+                </div>
+                <div><div class="price">50 zł</div><button type="button" onclick="add('Miód Lipowy 1,2 kg', 50)">Dodaj do koszyka</button></div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="wielokwiatowy.png" alt="Miód Wielokwiatowy"></div>
+                    <h3>Miód Wielokwiatowy 1,2 kg</h3>
+                    <p>Łagodny, kremowy i słodki, zebrany z podlaskich łąk.</p>
+                </div>
+                <div><div class="price">45 zł</div><button type="button" onclick="add('Miód Wielokwiatowy 1,2 kg', 45)">Dodaj do koszyka</button></div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="gryczany.png" alt="Miód Gryczany"></div>
+                    <h3>Miód Gryczany 1,2 kg</h3>
+                    <p>Wyrazisty, ciemny o głębokim smaku, bogaty w żelazo.</p>
+                </div>
+                <div><div class="price">55 zł</div><button type="button" onclick="add('Miód Gryczany 1,2 kg', 55)">Dodaj do koszyka</button></div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="rzepakowy.png" alt="Miód Rzepakowy"></div>
+                    <h3>Miód Rzepakowy 1,2 kg</h3>
+                    <p>Jasny, aksamitnie kremowy, szybko krystalizujący, delikatny w smaku.</p>
+                </div>
+                <div><div class="price">45 zł</div><button type="button" onclick="add('Miód Rzepakowy 1,2 kg', 45)">Dodaj do koszyka</button></div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="pylek.png" alt="Pyłek Pszczeli"></div>
+                    <h3>Pyłek Pszczeli 200 g</h3>
+                    <p>Suszone obnóża pyłkowe – naturalne wsparcie odporności.</p>
+                </div>
+                <div><div class="price">30 zł</div><button type="button" onclick="add('Pyłek Pszczeli 200 g', 30)">Dodaj do koszyka</button></div>
+            </div>
+            <div class="card">
+                <div>
+                    <div class="photo-slot"><img src="swieca.png" alt="Świeca z Wosku Pszczelego"></div>
+                    <h3>Świeca z Wosku Pszczelego</h3>
+                    <p>Ręcznie odlewana świeca z czystego wosku o miodowym zapachu.</p>
+                </div>
+                <div><div class="price">25 zł</div><button type="button" onclick="add('Świeca z Wosku Pszczelego', 25)">Dodaj do koszyka</button></div>
+            </div>
+        </div>
+        <h2 class="center">Życie w Naszej Pasiece</h2>
+        <img src="separator.png" alt="Ozdobny separator" class="divider-img">
+        
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="ule.png" alt="Nasze ule na podlaskim pasieczysku"></div>
+            <div class="gallery-item"><img src="miodobranie.png" alt="Świeże miodobranie z plastra"></div>
+            <div class="gallery-item"><img src="laki.png" alt="Podlaskie łąki w Dolinie Bugu"></div>
+        </div>
+
+        <h2 class="center">Zamówienie lub Kontakt</h2>
+        <img src="separator.png" alt="Ozdobny separator" class="divider-img">
+
+        <div class="forms-grid">
+            <div class="box">
+                <h2>🛒 Twój koszyk i dostawa</h2>
+                <div id="cart-list"><p>Koszyk jest pusty. Wybierz produkty powyżej.</p></div>
+                
+                <form action="https://formspree.io" method="POST" onsubmit="return checkCart()">
+                    <label><strong>Sposób dostawy:</strong></label>
+                    <select name="Dostawa" id="delivery-method" onchange="draw()">
+                        <option value="17">Paczkomat InPost (+17 zł)</option>
+                        <option value="20">Kurier pod adres (+20 zł)</option>
+                        <option value="0">Odbiór osobisty – okolice Siemiatycz (0 zł)</option>
+                    </select>
+                    <div class="total" id="cart-sum">Razem: 0 zł</div>
+
+                    <input type="hidden" name="Zamowienie" id="order-items">
+                    <input type="hidden" name="Kwota_calkowita" id="order-total">
+                    <input type="text" name="Imie_Nazwisko" placeholder="Imię i nazwisko" required>
+                    <input type="tel" name="Telefon" placeholder="Numer telefonu" required>
+                    <input type="email" name="email" placeholder="Twój adres e-mail" required>
+                    <textarea name="Adres_Paczkomat" rows="3" placeholder="Kod Paczkomatu InPost, adres dostawy lub termin odbioru osobistego" required></textarea>
+                    <button type="submit">Zamawiam z obowiązkiem zapłaty</button>
+                </form>
+            </div>
+
+            <div class="box">
+                <h2>✉️ Formularz zgłoszeniowy</h2>
+                <p>Zarezerwuj miód z nowego zbioru, zapytaj o zestawy prezentowe lub większą ilość.</p>
+                <form action="https://formspree.io" method="POST">
+                    <select name="Temat" required>
+                        <option value="" disabled selected>Wybierz temat...</option>
+                        <option value="Rezerwacja">Rezerwacja świeżego miodu</option>
+                        <option value="Hurt/Prezenty">Większa ilość / zestawy prezentowe</option>
+                        <option value="Pytanie">Pytanie o produkty</option>
+                    </select>
+                    <input type="text" name="Imie_Nazwisko" placeholder="Imię i nazwisko" required>
+                    <input type="email" name="email" placeholder="Twój adres e-mail" required>
+                    <textarea name="Wiadomosc" rows="5" placeholder="Treść zgłoszenia..." required></textarea>
+                    <button type="submit" style="background:#292524;">Wyślij zgłoszenie</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="box rules">
+            <h2>📜 Regulamin Sprzedaży i Informacje o RHD</h2>
+            <ul>
+                <li><strong>Sprzedawca:</strong> Pasieka Za Kratami, sprzedaż prowadzona legalnie w ramach Rolniczego Handlu Detalicznego (RHD) pod nadzorem Powiatowego Lekarza Weterynarii (nr weterynaryjny: 12345678).</li>
+                <li><strong>Składanie zamówień:</strong> Po wysłaniu zamówienia potwierdzamy dostępność produktów mailowo lub telefonicznie wraz z danymi do płatności (przelew tradycyjny lub BLIK na telefon).</li>
+                <li><strong>Wysyłka i pakowanie:</strong> Słoiki pakujemy w bezpieczne, amortyzowane kartony. Wysyłka następuje w ciągu 1–2 dni roboczych od zaksięgowania wpłaty.</li>
+                <li><strong>Krystalizacja miodu:</strong> Naturalny miód pszczeli ulega procesowi krystalizacji (krupiec) – jest to zjawisko całkowicie naturalne i świadczy o wysokiej jakości produktu.</li>
+                <li><strong>Ochrona danych (RODO):</strong> Podane dane osobowe przetwarzane są wyłącznie w celu realizacji zamówienia lub odpowiedzi na zgłoszenie.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong style="color:#fbbf24;">Pasieka Za Kratami</strong> • Złoto Podlasia • Tel: 123 456 789 • kontakt@pasiekazakratami.pl</p>
+        <p>Rolniczy Handel Detaliczny (RHD) • Naturalne Produkty Pszczele</p>
+    </footer>
+</div>
+
+<script>
+    var items = new Array();
+    function add(name, price) { items.push({ name: name, price: price }); draw(); }
+    function del(i) { items.splice(i, 1); draw(); }
+    function draw() {
+        var box = document.getElementById('cart-list');
+        var sumBox = document.getElementById('cart-sum');
+        var delivery = parseInt(document.getElementById('delivery-method').value) || 0;
+        if (items.length === 0) {
+            box.innerHTML = '<p>Koszyk jest pusty. Wybierz produkty powyżej.</p>';
+            sumBox.innerText = 'Razem: 0 zł';
+            return;
+        }
+        var html = '';
+        var total = 0;
+        for (var i = 0; i < items.length; i++) {
+            total += items[i].price;
+            html += '<div class="cart-item"><span>' + items[i].name + '</span><span><b>' + items[i].price + ' zł</b><button type="button" class="del-btn" onclick="del(' + i + ')">X</button></span></div>';
+        }
+        box.innerHTML = html;
+        sumBox.innerText = 'Razem z dostawą: ' + (total + delivery) + ' zł';
+    }
+    function checkCart() {
+        if (items.length === 0) { alert('Najpierw dodaj produkty do koszyka!'); return false; }
+        var deliverySelect = document.getElementById('delivery-method');
+        var deliveryCost = parseInt(deliverySelect.value) || 0;
+        var deliveryName = deliverySelect.options[deliverySelect.selectedIndex].text;
+        var names = new Array();
+        var total = 0;
+        for (var i = 0; i < items.length; i++) {
+            names.push(items[i].name + ' (' + items[i].price + ' zł)');
+            total += items[i].price;
+        }
+        document.getElementById('order-items').value = names.join(', ') + ' | Dostawa: ' + deliveryName;
+        document.getElementById('order-total').value = (total + deliveryCost) + ' zł';
+        return true;
+    }
+</script>
+</body>
+</html>
+
